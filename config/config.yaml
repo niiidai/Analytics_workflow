@@ -1,0 +1,37 @@
+# Data source configuration
+data_source:
+  s3:
+    bucket_name: "user-behavior-data"
+    data_path: "raw_data/"
+
+# Spark configuration
+spark:
+  app_name: "UserBehaviorProcessing"
+  master: "yarn"
+  executor_memory: "8g"
+  executor_cores: 4
+  driver_memory: "4g"
+  max_result_size: "2g"
+
+# Storage configuration
+storage:
+  bigquery:
+    project_id: "UserBehaviorProject"
+    dataset_id: "user_behavior_dataset"
+    location: "US"
+    
+  feature_store:
+    project: "user_behavior_features"
+    registry: "registry.db"
+    
+# Feature engineering configuration
+features:
+  user_features:
+    - click_count_7d
+    - purchase_count_30d
+    - session_duration_avg
+    - product_view_count
+  item_features:
+    - popularity_score
+    - category_click_through_rate
+    - price_discount_rate
